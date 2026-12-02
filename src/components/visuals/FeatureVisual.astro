@@ -31,8 +31,8 @@ const MAP: Record<string, { name: string; alt: string }> = {
 		alt: "Family-linked patient records and visit history in Lucoze",
 	},
 	invoice: { name: "billing", alt: "Bills in Lucoze, built from what was posted" },
-	stock: { name: "inventory", alt: "Pharmacy inventory and procurement tracking in Lucoze" },
-	finance: { name: "finance", alt: "Finance, P&L and GST dashboard in Lucoze" },
+	stock: { name: "inventory", alt: "Pharmacy stock against reorder levels, in Svasamm One stores, part of Lucoze" },
+	finance: { name: "finance", alt: "Receivables by age from TPAs, schemes and corporate credit, in Svasamm One Finance" },
 	"lab-stages": {
 		name: "lab-lims",
 		alt: "Lab information management — sample-to-report tracking in Lucoze",
@@ -45,9 +45,9 @@ const MAP: Record<string, { name: string; alt: string }> = {
 		name: "pharmacy",
 		alt: "Pharmacy dispensing from a doctor's prescription in Lucoze",
 	},
-	"stock-grid": { name: "inventory", alt: "Multi-store pharmacy stock and inventory in Lucoze" },
-	attendance: { name: "hr-payroll", alt: "HR attendance and staff management in Lucoze" },
-	payroll: { name: "hr-payroll", alt: "Payroll with statutory PF, ESI and TDS in Lucoze" },
+	"stock-grid": { name: "inventory", alt: "Pharmacy and store stock against reorder levels, in Svasamm One stores" },
+	attendance: { name: "hr-payroll", alt: "Hospital payroll for nurses and ward staff, in Svasamm People" },
+	payroll: { name: "hr-payroll", alt: "Hospital payroll with PF, ESI and TDS, in Svasamm People" },
 };
 const v = MAP[kind];
 ---
