@@ -5,6 +5,7 @@ interface Section {
 	h: string;
 	p?: string[];
 	list?: string[];
+	table?: { caption?: string; head: string[]; rows: string[][] };
 	links?: { href: string; label: string }[];
 }
 interface Props {
@@ -25,6 +26,31 @@ const { eyebrow = "The buyer's guide", sections } = Astro.props;
 						{(s.p ?? []).map((t) => (
 							<p>{t}</p>
 						))}
+						{s.table && (
+							<div
+								class="guide-prose__table"
+								role="region"
+								aria-label={s.table.caption ?? s.h}
+								tabindex="0"
+							>
+								<table>
+									<thead>
+										<tr>
+											{s.table.head.map((c) => (
+												<th scope="col">{c}</th>
+											))}
+										</tr>
+									</thead>
+									<tbody>
+										{s.table.rows.map((r) => (
+											<tr>
+												{r.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}
+											</tr>
+										))}
+									</tbody>
+								</table>
+							</div>
+						)}
 						{s.list && (
 							<ul>
 								{s.list.map((t) => (
@@ -50,6 +76,40 @@ const { eyebrow = "The buyer's guide", sections } = Astro.props;
 </section>
 
 <style>
+	.guide-prose__table {
+		overflow-x: auto;
+		margin: var(--s-4) 0;
+		border: 1px solid var(--border-light);
+		border-radius: var(--r-md, 8px);
+	}
+	.guide-prose__table table {
+		width: 100%;
+		min-width: 560px;
+		border-collapse: collapse;
+	}
+	.guide-prose__table th,
+	.guide-prose__table td {
+		padding: 10px 14px;
+		text-align: left;
+		vertical-align: top;
+		font-size: var(--t-sm);
+		line-height: 1.5;
+		border-bottom: 1px solid var(--border-light);
+	}
+	.guide-prose__table thead th {
+		background: var(--cream);
+		color: var(--ink);
+		font-weight: 700;
+	}
+	.guide-prose__table tbody th {
+		color: var(--ink);
+		font-weight: 600;
+		white-space: nowrap;
+	}
+	.guide-prose__table tr:last-child th,
+	.guide-prose__table tr:last-child td {
+		border-bottom: 0;
+	}
 	.guide-prose {
 		margin: 0 auto;
 	}
