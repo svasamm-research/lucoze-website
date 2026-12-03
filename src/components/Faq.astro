@@ -7,6 +7,7 @@
 interface Item {
 	q: string;
 	a: string;
+	link?: { href: string; label: string };
 }
 
 interface Props {
@@ -21,7 +22,15 @@ const { items } = Astro.props;
 		items.map((item) => (
 			<details>
 				<summary>{item.q}</summary>
-				<p>{item.a}</p>
+				<p>
+					{item.a}
+					{item.link && (
+						<>
+							{" "}
+							<a href={item.link.href}>{item.link.label}</a>
+						</>
+					)}
+				</p>
 			</details>
 		))
 	}
