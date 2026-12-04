@@ -28,7 +28,7 @@ export const DIFF_ROWS: DiffRow[] = [
 		cells: ["check", "partial", "check", "cross"],
 	},
 	{
-		label: "Live in 14 days",
+		label: "Clinics live in 14 days, hospitals in up to 60",
 		sub: "Not a 6-month enterprise implementation",
 		cells: ["check", "check", "cross", "cross"],
 	},
