@@ -2,6 +2,8 @@
 	"slug": "polyclinic",
 	"label": "Polyclinic",
 	"icon": "users",
+	"seoTitle": "Polyclinic Software India: Token Queue, Billing",
+	"metaDescription": "Polyclinic software for India with a priority token queue, WhatsApp reminders, a multi-doctor rota and cash-first billing with per-doctor collections.",
 	"eyebrow": "For polyclinics · high-volume OPD",
 	"h1Parts": ["Walk-ins, OPD, follow-ups. ", "All at 9:30am", "."],
 	"lead": "Tier-2 polyclinics in Patna, Lucknow, Ranchi run on volume — 60+ patients before noon, half of them walk-ins, half on a queue token. The front desk holds it together. Lucoze gives them the tool that matches.",
