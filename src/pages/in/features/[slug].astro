@@ -68,7 +68,7 @@ const faqLd = {
 		{galleryId && <ProductGalleries flows={[galleryId]} hero slot="visual" />}
 	</SubHero>
 
-	<section class="section section--tight">
+	<section data-section="capabilities" class="section section--tight">
 		<div class="container">
 			{
 				feature.rows.map((row, i) => (
@@ -88,7 +88,7 @@ const faqLd = {
 
 	{feature.guide && <GuideProse sections={feature.guide} />}
 
-	<section class="section section--tight">
+	<section data-section="faq" class="section section--tight">
 		<div class="container">
 			<header class="section-header">
 				<span class="t-eyebrow">Common questions</span>
@@ -100,7 +100,7 @@ const faqLd = {
 		</div>
 	</section>
 
-	<section class="section">
+	<section data-section="cta" class="section">
 		<div class="container">
 			<div class="cta-final" style="padding: var(--s-12) var(--s-8);">
 				<h2 style="font-size: clamp(24px, 3vw, 36px); margin-bottom: var(--s-3);">

@@ -28,7 +28,7 @@ const defaultCaption =
 	<!-- Pick your specialty — vanilla-JS switcher swaps the visible
 	     SpecialtyVisual block + caption on pill click. All 6 visuals are
 	     rendered at build time; toggle is hidden-attr. -->
-	<section class="section" id="product" aria-labelledby="product-heading">
+	<section data-section="capabilities" class="section" id="product" aria-labelledby="product-heading">
 		<div class="container">
 			<header class="section-header">
 				<h2 id="product-heading" class="t-h1">Pick your specialty. See it working.</h2>
@@ -82,7 +82,7 @@ const defaultCaption =
 		</div>
 
 		<!-- Differentiation matrix — fully static -->
-		<section class="section section--tight" id="compliance" aria-labelledby="diff-heading">
+		<section data-section="detail" class="section section--tight" id="compliance" aria-labelledby="diff-heading">
 			<div class="container">
 				<header class="section-header">
 					<span class="t-eyebrow">How Lucoze is different</span>
@@ -293,7 +293,7 @@ const defaultCaption =
 		</section>
 
 		<!-- FAQ — <details>/<summary>, no JS -->
-		<section class="section" id="faq" aria-labelledby="faq-heading">
+		<section data-section="faq" class="section" id="faq" aria-labelledby="faq-heading">
 			<div class="container">
 				<header class="section-header">
 					<span class="t-eyebrow">Frequently asked</span>
@@ -306,7 +306,7 @@ const defaultCaption =
 		</section>
 
 		<!-- Final CTA -->
-		<section class="section" aria-labelledby="cta-heading">
+		<section data-section="cta" class="section" aria-labelledby="cta-heading">
 			<div class="container">
 				<div class="cta-final">
 					<span

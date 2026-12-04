@@ -8,7 +8,7 @@
 	"eyebrow": "For clinics & hospitals in Manipur",
 	"h1Parts": ["Clinic & hospital software for ", "Manipur", ", from front desk to billing."],
 	"lead": "Records, appointments, billing, lab and pharmacy on one platform your Imphal front desk can actually run. Cloud-based, ABDM-ready, and plain about what it does.",
-	"intro": "Manipur runs on Imphal as its medical hub — patients travel in from the valley and the hill districts to see specialists, then travel back. When a patient returns three months later, their history should still be there, not in a paper file left at home. Lucoze keeps records, appointments, GST billing, lab and pharmacy on one platform so a patient's file follows them across visits. It's cloud software, works on ordinary broadband or mobile data, and your team logs in from any browser. English works throughout, which suits how most Manipur clinic front desks already operate.",
+	"intro": "Manipur runs on Imphal as its medical hub, with clinics in Thoubal, Bishnupur, Kakching and Churachandpur too: patients travel in from the valley and the hill districts to see specialists, then travel back. When a patient returns three months later, their history should still be there, not in a paper file left at home. Lucoze keeps records, appointments, GST billing, lab and pharmacy on one platform so a patient's file follows them across visits. It's cloud software, works on ordinary broadband or mobile data, and your team logs in from any browser. English works throughout, which suits how most Manipur clinic front desks already operate. Neighbouring North-East states have their own pages, linked below.",
 	"points": [
 		[
 			"One platform, not five registers",
@@ -42,5 +42,6 @@
 			"q": "Do you support clinics in Manipur?",
 			"a": "Yes, remote-first. Our team is in Konnagar, Hooghly (West Bengal), so for Manipur we onboard over video, help migrate your existing records, and stay reachable on WhatsApp and phone. On-site visits are reserved for larger hospital deployments. Start with a 14-day trial and be live in about 14 days."
 		}
-	]
+	],
+	"nearby": ["mizoram", "tripura", "sikkim", "assam"]
 }
