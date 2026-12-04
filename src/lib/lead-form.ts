@@ -258,6 +258,24 @@ export function initLeadForm({ source }: InitOptions): void {
 		const titleSel = form.querySelector<HTMLSelectElement>('select[name="title"]');
 		const title = (titleSel?.value || "").trim();
 
+		// The demo form's two optional answers. They go as their own fields, and also as one line in
+		// `clinic`, which the Lambda already mails ("Clinic: Hospital, 40 beds"), so nothing is lost
+		// before the Lambda learns the new keys.
+		const facilityFields = () => {
+			const kind = (
+				form.querySelector<HTMLSelectElement>('select[name="facility_type"]')?.value || ""
+			).trim();
+			const raw = (form.querySelector<HTMLInputElement>('input[name="beds"]')?.value || "").trim();
+			const n = Number(raw);
+			const beds = raw && Number.isInteger(n) && n > 0 ? String(n) : "";
+			const line = [kind, beds ? `${beds} beds` : ""].filter(Boolean).join(", ");
+			return {
+				...(kind ? { facility_type: kind } : {}),
+				...(beds ? { beds } : {}),
+				...(line ? { clinic: line } : {}),
+			};
+		};
+
 		// No lead endpoint configured: skip network, fall straight through.
 		if (!LEAD_URL) {
 			showSuccess();
@@ -273,6 +291,7 @@ export function initLeadForm({ source }: InitOptions): void {
 				phone: phoneOk ? phone : null,
 				email: emailOk ? email : null,
 				visitor_id: getVisitorId(),
+				...facilityFields(),
 			};
 			const res = await fetch(LEAD_URL, {
 				method: "POST",

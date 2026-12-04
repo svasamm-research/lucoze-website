@@ -28,7 +28,7 @@ export const DIFF_ROWS: DiffRow[] = [
 		cells: ["check", "partial", "check", "cross"],
 	},
 	{
-		label: "Live in 14 days",
+		label: "Clinics live in 14 days, hospitals in up to 60",
 		sub: "Not a 6-month enterprise implementation",
 		cells: ["check", "check", "cross", "cross"],
 	},
@@ -71,6 +71,6 @@ export const HOME_FAQS = [
 	},
 	{
 		q: "Do you offer onboarding support? What's included?",
-		a: "Every plan includes data migration assistance, staff training on your own patients, and 14 days of dedicated support over WhatsApp, phone and email from the implementation team. Hospital plan adds a named implementation manager for 60 days. After that, support runs via email (Clinic), WhatsApp + phone (Clinic Pro), and a dedicated CSM line (Hospital).",
+		a: "Every plan includes data migration assistance, staff training on your own patients, and 14 days of dedicated support over WhatsApp, phone and email from the implementation team. Hospital plan adds a named implementation manager for 60 days. After that, support runs via email (Clinic), WhatsApp + phone (Clinic Pro), and phone and WhatsApp with a 1-hour response (Hospital).",
 	},
 ];
