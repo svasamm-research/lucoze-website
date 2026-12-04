@@ -33,6 +33,10 @@ const parentState =
 		? allLocations.find((l) => l.data.kind === "state" && l.data.name === loc.region)?.data
 		: null;
 
+const nearbyPages = loc.nearby
+	.map((n) => allLocations.find((l) => l.data.slug === n)?.data)
+	.filter((l) => l !== undefined);
+
 const siteUrl = (Astro.site?.toString() ?? "https://lucoze.com/").replace(/\/$/, "");
 const pageUrl = `${siteUrl}${Astro.url.pathname}`;
 // BreadcrumbList is emitted by SubHero → Crumbs; add Service + FAQPage here.
@@ -82,6 +86,17 @@ const faqLd =
 		<div class="container">
 			<article class="post" style="margin: 0 auto;">
 				<p>{loc.intro}</p>
+				{
+					parentState && (
+						<p>
+							This page is about {loc.name} itself. For the whole state, see{" "}
+							<a href={`/in/locations/${parentState.slug}/`}>
+								Lucoze for clinics and hospitals across {parentState.name}
+							</a>
+							.
+						</p>
+					)
+				}
 			</article>
 		</div>
 	</section>
@@ -120,31 +135,55 @@ const faqLd =
 						</p>
 					)
 				}
-				{
-					relatedCities.length > 0 && (
-						<p>
-							<strong>City pages:</strong>{" "}
-							{relatedCities.map((c, i) => (
-								<>
-									{i > 0 && ", "}
-									<a href={`/in/locations/${c.slug}/`}>{c.name}</a>
-								</>
-							))}
-						</p>
-					)
-				}
-				{
-					parentState && (
-						<p>
-							<a href={`/in/locations/${parentState.slug}/`}>
-								← Clinic software across {parentState.name}
-							</a>
-						</p>
-					)
-				}
 			</article>
 		</div>
 	</section>
+
+	{
+		relatedCities.length > 0 && (
+			<section class="section section--tight">
+				<div class="container">
+					<header class="section-header section-header--left">
+						<span class="t-eyebrow">Cities</span>
+						<h2 class="t-h2" style="margin-top: 8px;">
+							City pages in {loc.name}.
+						</h2>
+					</header>
+					<div class="module-grid">
+						{relatedCities.map((c) => (
+							<a class="module-card" href={`/in/locations/${c.slug}/`}>
+								<div class="module-card__title">{c.name}</div>
+								<div class="module-card__blurb">{c.metaDescription}</div>
+							</a>
+						))}
+					</div>
+				</div>
+			</section>
+		)
+	}
+
+	{
+		nearbyPages.length > 0 && (
+			<section class="section section--tight">
+				<div class="container">
+					<header class="section-header section-header--left">
+						<span class="t-eyebrow">Nearby</span>
+						<h2 class="t-h2" style="margin-top: 8px;">
+							Nearby states.
+						</h2>
+					</header>
+					<div class="module-grid">
+						{nearbyPages.map((n) => (
+							<a class="module-card" href={`/in/locations/${n.slug}/`}>
+								<div class="module-card__title">{n.name}</div>
+								<div class="module-card__blurb">{n.metaDescription}</div>
+							</a>
+						))}
+					</div>
+				</div>
+			</section>
+		)
+	}
 
 	{
 		loc.faqs.length > 0 && (

@@ -1,0 +1,49 @@
+---
+// Short demo prompt for a blog post, placed in the body just before the first link out to
+// facility.abdm.gov.in. Same wording as the ABDM sidebar CTA. The click fires "Demo CTA Click"
+// with location "hfr-before-portal" (see the script); Base.astro's global handler skips links that
+// carry data-demo-location so one click is counted once.
+interface Props {
+	location?: string;
+}
+const { location = "hfr-before-portal" } = Astro.props;
+---
+
+<aside class="blog-demo-prompt" data-demo-prompt>
+	<p>
+		Run a clinic or hospital? Lucoze runs appointments, OPD and billing in one place.{" "}
+		<a href="/in/demo/" data-demo-location={location}>Book a demo →</a>
+	</p>
+</aside>
+
+<style>
+	.blog-demo-prompt {
+		background: var(--cream);
+		border-left: 3px solid var(--primary);
+		padding: var(--s-4) var(--s-5);
+		margin: var(--s-6) 0;
+		border-radius: 0 var(--r-md) var(--r-md) 0;
+	}
+	.blog-demo-prompt p {
+		margin: 0;
+	}
+	.blog-demo-prompt a {
+		font-weight: 600;
+		white-space: nowrap;
+	}
+</style>
+
+<script>
+	import { track } from "../lib/analytics";
+	import { rememberDemoButton } from "../lib/visit-events";
+
+	document.querySelectorAll<HTMLAnchorElement>("a[data-demo-location]").forEach((a) => {
+		a.addEventListener("click", () => {
+			rememberDemoButton(a.textContent);
+			track("Demo CTA Click", {
+				location: a.dataset.demoLocation || "unknown",
+				from: window.location.pathname,
+			});
+		});
+	});
+</script>
