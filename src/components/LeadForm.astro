@@ -11,9 +11,11 @@ interface Props {
 	submitLabel: string;
 	successHeading: string;
 	successBody: string;
+	// The demo page asks what kind of place it is and how many beds (both optional).
+	facility?: boolean;
 }
 
-const { heading, submitLabel, successHeading, successBody } = Astro.props;
+const { heading, submitLabel, successHeading, successBody, facility = false } = Astro.props;
 import CountryCode from "./CountryCode.astro";
 ---
 
@@ -58,6 +60,34 @@ import CountryCode from "./CountryCode.astro";
 				<input id="c-email" name="email" inputmode="email" placeholder="clinic@hospital.in" />
 				<span class="reach-err" data-email-err hidden> Enter a valid email address. </span>
 			</div>
+
+			{
+				facility && (
+					<>
+						<div class="reach-field">
+							<label for="c-facility">Kind of place (optional)</label>
+							<select id="c-facility" name="facility_type">
+								<option value="">Choose one</option>
+								<option value="Clinic">Clinic</option>
+								<option value="Nursing home">Nursing home</option>
+								<option value="Hospital">Hospital</option>
+							</select>
+						</div>
+						<div class="reach-field">
+							<label for="c-beds">Beds (optional)</label>
+							<input
+								id="c-beds"
+								name="beds"
+								type="number"
+								inputmode="numeric"
+								min="1"
+								max="2000"
+								placeholder="e.g. 40"
+							/>
+						</div>
+					</>
+				)
+			}
 
 			<button
 				type="submit"

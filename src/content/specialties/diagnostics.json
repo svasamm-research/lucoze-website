@@ -2,6 +2,8 @@
 	"slug": "diagnostics",
 	"label": "Diagnostic centres",
 	"icon": "flask",
+	"seoTitle": "Diagnostic Centre Software India: Sample to Report",
+	"metaDescription": "Software for diagnostic centres in India that tracks each sample from collection to report, with home-collection routing and reference lab handling.",
 	"eyebrow": "For diagnostic centres · sample to report",
 	"h1Parts": ["Home collection. Lab workflow. ", "Reports the patient doesn’t call you about", "."],
 	"lead": "Diagnostic centres live and die by turnaround time and report-pickup. Lucoze is built around the sample lifecycle — collection, processing, signing, dispatch — with home-collection routing set up for your centre during onboarding.",

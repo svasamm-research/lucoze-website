@@ -2,6 +2,8 @@
 	"slug": "small-hospital",
 	"label": "Small hospital",
 	"icon": "home",
+	"seoTitle": "Small Hospital Software India: IPD, OT, TPA",
+	"metaDescription": "Software for 20 to 100 bed hospitals in India: wards, OT scheduling, TPA claims from admission, NABH-ready dashboards, HR and payroll in one system.",
 	"eyebrow": "For 20-100 bed hospitals",
 	"h1Parts": ["Your small hospital ", "is not a small clinic", "."],
 	"lead": "You have an ICU. You have wards. You have a pharmacy with Schedule-X drugs, an OT, an HR head, and a Medical Director who signs everything. The software you bought for the clinic next door breaks at 30 beds.",
