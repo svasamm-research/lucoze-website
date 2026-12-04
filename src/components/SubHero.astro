@@ -32,7 +32,7 @@ const { crumbs, eyebrow, h1, highlightParts, lead, primaryCta, secondaryCta, sta
 const hasVisual = Astro.slots.has("visual");
 ---
 
-<section class="subhero">
+<section class="subhero" data-section="hero">
 	<div class="container">
 		{crumbs && crumbs.length > 0 && <Crumbs items={crumbs} />}
 

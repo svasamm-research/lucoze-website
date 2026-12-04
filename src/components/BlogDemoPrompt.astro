@@ -35,9 +35,11 @@ const { location = "hfr-before-portal" } = Astro.props;
 
 <script>
 	import { track } from "../lib/analytics";
+	import { rememberDemoButton } from "../lib/visit-events";
 
 	document.querySelectorAll<HTMLAnchorElement>("a[data-demo-location]").forEach((a) => {
 		a.addEventListener("click", () => {
+			rememberDemoButton(a.textContent);
 			track("Demo CTA Click", {
 				location: a.dataset.demoLocation || "unknown",
 				from: window.location.pathname,
