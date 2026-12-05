@@ -11,6 +11,7 @@
 
 import { track } from "./analytics";
 import { SALES_EMAIL } from "../data/contact";
+import { fromButton, fromPage } from "./visit-events";
 
 type Source = "contact" | "design-partner" | "demo" | "abdm-check" | "abdm-setup-help";
 
@@ -128,7 +129,7 @@ export function initLeadForm({ source }: InitOptions): void {
 	const showSuccess = () => {
 		form.dataset.submitted = "true";
 		// Conversion event — dual-emitted to Plausible + GA4 via track().
-		track("Lead Submitted", { source });
+		track("Lead Submitted", { source, from_page: fromPage(), from_button: fromButton() });
 		if (card) card.hidden = true;
 		if (success) {
 			success.hidden = false;
@@ -204,8 +205,33 @@ export function initLeadForm({ source }: InitOptions): void {
 	let formInteracted = false;
 	form.addEventListener("input", () => {
 		// Funnel entry — fire once on first interaction (pairs with "Lead Submitted").
-		if (!formInteracted) track("Lead Form Started", { source });
+		if (!formInteracted)
+			track("Lead Form Started", { source, from_page: fromPage(), from_button: fromButton() });
 		formInteracted = true;
+	});
+
+	// Where they stopped: the field they were last in and how many required fields hold a value
+	// (a count, never a value). Once per page view, on pagehide or the tab going hidden.
+	let lastField = "(none)";
+	let leftFired = false;
+	form.addEventListener("focusin", (e) => {
+		const n = (e.target as HTMLInputElement | null)?.name;
+		if (n) lastField = n;
+	});
+	const fieldLeft = () => {
+		if (leftFired || !formInteracted || form.dataset.submitted === "true") return;
+		leftFired = true;
+		const req = Array.from(form.querySelectorAll<HTMLInputElement>("[required]"));
+		const filled = req.filter((i) => i.value.trim() !== "").length;
+		track("Lead Form Field Left", {
+			source,
+			field: lastField,
+			filled: `${filled} of ${req.length}`,
+		});
+	};
+	window.addEventListener("pagehide", fieldLeft);
+	document.addEventListener("visibilitychange", () => {
+		if (document.visibilityState === "hidden") fieldLeft();
 	});
 	window.addEventListener("beforeunload", () => {
 		if (formInteracted && form.dataset.submitted !== "true") {
@@ -217,7 +243,13 @@ export function initLeadForm({ source }: InitOptions): void {
 		e.preventDefault();
 		clearError();
 		const { name, phone, email, phoneOk, emailOk, valid } = updateValidity();
-		if (!valid) return;
+		if (!valid) {
+			// Our own check refused the send: say which field first, and why (never the value).
+			const field = !name ? "name" : !phoneOk ? "phone" : "email";
+			const typed = field === "phone" ? (phoneInput?.value || "").trim() : "x";
+			track("Lead Form Error", { source, field, reason: typed ? "invalid" : "missing" });
+			return;
+		}
 
 		// Pass the salutation as a separate field so the admin can split
 		// first/last name cleanly. Prepending it into `name` ends up filling
@@ -225,6 +257,24 @@ export function initLeadForm({ source }: InitOptions): void {
 		// Name column showing just "Dr.".
 		const titleSel = form.querySelector<HTMLSelectElement>('select[name="title"]');
 		const title = (titleSel?.value || "").trim();
+
+		// The demo form's two optional answers. They go as their own fields, and also as one line in
+		// `clinic`, which the Lambda already mails ("Clinic: Hospital, 40 beds"), so nothing is lost
+		// before the Lambda learns the new keys.
+		const facilityFields = () => {
+			const kind = (
+				form.querySelector<HTMLSelectElement>('select[name="facility_type"]')?.value || ""
+			).trim();
+			const raw = (form.querySelector<HTMLInputElement>('input[name="beds"]')?.value || "").trim();
+			const n = Number(raw);
+			const beds = raw && Number.isInteger(n) && n > 0 ? String(n) : "";
+			const line = [kind, beds ? `${beds} beds` : ""].filter(Boolean).join(", ");
+			return {
+				...(kind ? { facility_type: kind } : {}),
+				...(beds ? { beds } : {}),
+				...(line ? { clinic: line } : {}),
+			};
+		};
 
 		// No lead endpoint configured: skip network, fall straight through.
 		if (!LEAD_URL) {
@@ -241,6 +291,7 @@ export function initLeadForm({ source }: InitOptions): void {
 				phone: phoneOk ? phone : null,
 				email: emailOk ? email : null,
 				visitor_id: getVisitorId(),
+				...facilityFields(),
 			};
 			const res = await fetch(LEAD_URL, {
 				method: "POST",
@@ -254,11 +305,13 @@ export function initLeadForm({ source }: InitOptions): void {
 				/* non-JSON */
 			}
 			if (!res.ok) {
+				track("Lead Form Error", { source, field: "server", reason: "failed" });
 				showError(extractError(data, res.status));
 				return;
 			}
 			showSuccess();
 		} catch {
+			track("Lead Form Error", { source, field: "server", reason: "failed" });
 			showError(`Couldn't reach the server. Try again, or email ${SALES_EMAIL} directly.`);
 		} finally {
 			setLoading(false);

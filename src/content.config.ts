@@ -111,6 +111,7 @@ const locations = defineCollection({
 		points: z.array(z.tuple([z.string(), z.string()])), // why Lucoze here
 		localContext: z.string(), // genuinely local paragraph (languages, schemes, cities)
 		citiesServed: z.array(z.string()).default([]),
+		nearby: z.array(z.string()).default([]), // slugs of neighbouring location pages to link
 		faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
 	}),
 });
