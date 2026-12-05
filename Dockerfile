@@ -52,7 +52,11 @@ RUN npm run build
 # nginx 1.30 stable (18 Nov 2026): 1.27 was on Alpine 3.21.3, and Trivy found 70 HIGH/CRITICAL in it.
 # apk upgrade takes Alpine's security fixes the base image has not caught up with yet.
 FROM nginx:1.30-alpine AS runtime
-RUN apk upgrade --no-cache && rm /etc/nginx/conf.d/default.conf
+# APK_REFRESH changes on every release run (the run id), so this step can never come from the build
+# cache (5 Dec 2026): uat-v4.28.0 stopped at the image scan with 7 HIGH busybox/openssl holes that had
+# fixes, because a cached apk upgrade from before those fixes was reused.
+ARG APK_REFRESH=local
+RUN echo "apk refresh ${APK_REFRESH}" && apk upgrade --no-cache && rm /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 
