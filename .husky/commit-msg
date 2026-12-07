@@ -1,1 +1,9 @@
 npx --no -- commitlint --edit "$1"
+# Svasamm Sites sprint check (Mithun, 7 Dec 2026): a commit names a row of the current sprint ("Refs #N").
+# Runs only where web-dev's tool exists (not in CI), and only if the committer owns it and nobody else
+# can write it. SITES_CHECK=0 skips it in an emergency.
+T="$HOME/Projects/web-dev/tools/sites_plan.py"
+if [ -f "$T" ] && [ -O "$T" ] && [ -z "$(find "$T" -perm -g+w -o -perm -o+w 2>/dev/null)" ]; then
+  python3 "$T" check "$1" || exit 1
+fi
+true
