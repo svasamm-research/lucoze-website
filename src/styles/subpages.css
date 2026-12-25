@@ -957,7 +957,7 @@
 }
 @media (max-width: 880px) {
 	.post-layout {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--s-6);
 	}
 	.post-toc {
@@ -1072,6 +1072,33 @@
 .post strong {
 	color: var(--ink);
 	font-weight: 700;
+}
+.post-table {
+	overflow-x: auto;
+	margin: 0 0 var(--s-6);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+}
+.post-table table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 15px;
+	line-height: 1.5;
+}
+.post-table th,
+.post-table td {
+	padding: 10px 14px;
+	text-align: left;
+	vertical-align: top;
+	border-bottom: 1px solid var(--border);
+}
+.post-table th {
+	background: var(--paper);
+	color: var(--ink);
+	font-weight: 600;
+}
+.post-table tr:last-child td {
+	border-bottom: 0;
 }
 .post blockquote {
 	background: var(--cream);
