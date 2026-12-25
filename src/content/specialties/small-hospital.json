@@ -2,27 +2,27 @@
 	"slug": "small-hospital",
 	"label": "Small hospital",
 	"icon": "home",
-	"seoTitle": "Small Hospital Software India: IPD, OT, TPA",
-	"metaDescription": "Software for 20 to 100 bed hospitals in India: wards, OT scheduling, TPA claims from admission, NABH-ready dashboards, HR and payroll in one system.",
-	"eyebrow": "For 20-100 bed hospitals",
-	"h1Parts": ["Your small hospital ", "is not a small clinic", "."],
-	"lead": "You have an ICU. You have wards. You have a pharmacy with Schedule-X drugs, an OT, an HR head, and a Medical Director who signs everything. The software you bought for the clinic next door breaks at 30 beds.",
+	"seoTitle": "Small Hospital Software for 15 to 30 Beds in India",
+	"metaDescription": "Moving a 15 to 30 bed hospital off registers or a clinic tool: what changes when you admit patients, what to switch on first, and what to leave for later.",
+	"eyebrow": "For 15-30 bed hospitals",
+	"h1Parts": ["Small hospital software, for the day you ", "outgrow the clinic tool", "."],
+	"lead": "The first ten beds can be run from a register and a clinic billing package. Somewhere between fifteen and thirty, the register stops agreeing with the bill. This page is about that change: what breaks first, what to switch on first, and what can wait.",
 	"why": [
 		[
-			"Inpatient + ward management",
-			"Bed map. Admission → discharge → summary, all one record. Pharmacy + lab + OPD billing roll up to the IPD bill."
+			"One file for OPD and the ward",
+			"The patient seen in OPD on Monday and admitted on Wednesday is the same record, so nobody writes the history twice."
 		],
 		[
-			"OT scheduling + materials",
-			"Surgery slot reserves OT staff, consumables, post-op room. Cancellations release the chain."
+			"A bill that builds itself",
+			"Bed days, medicines, tests and visits go on the stay as they happen, so discharge is a check and not a hunt for slips."
 		],
 		[
-			"NABH-ready dashboards",
-			"The metrics NABH wants — ALOS, infection rate, medication errors — surface without 4 admins building Excel models."
+			"Start small",
+			"Begin with the front desk and billing. Wards, pharmacy and lab are set up with you during onboarding, one at a time."
 		],
 		[
-			"HR + payroll",
-			"30 staff. Statutory PF / ESI / TDS auto-computed. Doctor incentive structures by department."
+			"Few people, many jobs",
+			"In a small hospital one person covers two counters. You decide which screens each login sees."
 		]
 	],
 	"plan": "Hospital",
@@ -30,42 +30,50 @@
 	"dashSpecialty": "hospital",
 	"detail": [
 		{
-			"title": "A clinic tool breaks at 30 beds",
-			"body": "A small hospital has an ICU, wards, an OT, a Schedule-X pharmacy and a Medical Director who signs off on outcomes — none of which clinic software was built for. Lucoze runs inpatient care on a bed map where admission, discharge and the discharge summary are one record, and pharmacy, lab and OPD charges roll up into a single IPD bill instead of being chased across departments."
+			"title": "Five signs you have outgrown the clinic tool",
+			"body": "The discharge bill takes longer than the discharge. The pharmacist and the billing counter keep two lists of what went to the ward. You learn at night how many beds were free in the morning. The advance a family paid is on a receipt nobody can find. And the doctor who owns the hospital is the only person who knows what is still owed. One of these is a bad week. Three of them together mean the tool was made for visits, and you now run stays."
 		},
 		{
-			"title": "Theatre, materials and the metrics NABH asks for",
-			"body": "Booking a surgery reserves the OT slot, the staff, the consumables and the post-op room together, and a cancellation releases the whole chain. The operational metrics an accreditation review expects — average length of stay, infection rate, medication errors — are produced from the same data rather than rebuilt in spreadsheets by the admin team."
+			"title": "What is different about a stay",
+			"body": "A clinic visit begins and ends in an hour with one bill. A stay runs for days, over three nursing shifts, with charges from the ward, the pharmacy, the lab and visiting doctors, and an advance that is topped up on the way. The software has to hold an open bill for all that time, show it to the family on any day they ask, and know which bed the patient was in on each night, because the room rent follows the bed."
 		},
 		{
-			"title": "The cashless claim that starts at admission",
-			"body": "A large share of a hospital's revenue arrives through TPA cashless claims, and the supporting paperwork for each — pre-authorisation, approval, discharge documents — has to stay with the admission it belongs to. Lucoze keeps those documents on the same record as the patient's bed, drugs and procedures rather than in a separate claims file. When the patient is discharged the consolidated IPD bill — pharmacy, lab, OT and ward together — splits into the TPA-payable portion and the cash the family settles at the counter, so nobody reconstructs the split from a folder weeks later or discovers a shortfall after the patient has gone home."
+			"title": "What to switch on first, and what can wait",
+			"body": "First the front desk and OPD billing, because every patient passes there and the staff learn on easy cases. Next admissions and the bed board, so the ward count and the bill come from one place. Then the pharmacy, which needs a counted opening stock by batch and expiry before it is worth anything. The lab comes after that. Payroll, dashboards and accreditation reports can wait until the daily work is steady. A vendor who wants all of it live on one morning is planning around their own calendar."
 		},
 		{
-			"title": "Casualty registers first, paperwork catches up",
-			"body": "An emergency case cannot wait for a registration desk to finish a form. Casualty intake opens a record with the minimum a resident needs to start treatment — a name or a provisional label, time in, the complaint — and lets clinical notes, drugs and investigations attach to it at once. The full identity, address, admission category and TPA details are reconciled afterwards, once the patient is stable, without creating a duplicate file. The same record then carries into the ward if the patient is admitted, so the emergency hour and the inpatient stay stay on one timeline rather than being stitched together from two systems."
+			"title": "A worked example: one three-day stay",
+			"body": "Take a patient admitted on Monday evening and discharged on Thursday morning, in a general bed at ₹1,500 a day charged for three nights. That is ₹4,500 of room rent. Add ₹2,800 of medicines, ₹1,900 of tests, three doctor visits at ₹500 and ₹600 of nursing: ₹11,300 in all. The family paid ₹8,000 on admission, so ₹3,300 is due. There are at least eight entries by four people behind that small bill. Miss one ₹400 injection on two stays a day and the hospital loses about ₹24,000 a month without anyone noticing. The figures are an example, not a customer's."
+		},
+		{
+			"title": "What to have ready before you start",
+			"body": "Your tariff: room rent by category, procedures, visits and tests. The list of beds and wards by the names your staff use. Doctors, with their registration numbers and timings. Suppliers, and a counted pharmacy stock with batch and expiry. Patient names and numbers from the old system, if it can export them. Most of the delay in a small hospital's switch is one missing list, and it is usually the tariff."
+		},
+		{
+			"title": "When a bigger page fits you better",
+			"body": "If you already run an operation theatre every day, handle many insurance cases, or are planning past thirty beds, read our page on hospital management software for 20 to 100 beds. It covers departments, insurance desks and a planned 60-day switch. If most of your work is maternity, surgery and short stays under one doctor-owner, the nursing home page is closer to your day."
 		}
 	],
 	"faqs": [
 		{
-			"q": "Does Lucoze handle inpatient (IPD) and bed management?",
-			"a": "Yes. A bed map tracks admission through discharge as one record, and pharmacy, lab and OPD charges roll up into a single IPD bill."
+			"q": "At how many beds does a hospital need more than clinic software?",
+			"a": "There is no fixed number, but the trouble usually shows between 15 and 30 beds. The test is the discharge bill: if someone has to collect slips from the ward, the pharmacy and the lab to make it, the clinic tool is no longer enough."
 		},
 		{
-			"q": "Can it schedule the OT with staff and consumables?",
-			"a": "Yes. A surgery booking reserves the OT slot, staff, consumables and post-op room together, and a cancellation releases the chain."
+			"q": "Can we start with OPD and add the wards later?",
+			"a": "Yes. The front desk, appointments, consultations and billing come first. Admissions, the bed board, pharmacy and lab are set up with you during onboarding, one at a time, in the order your hospital needs."
 		},
 		{
-			"q": "Does it produce NABH-oriented dashboards?",
-			"a": "Metrics such as average length of stay, infection rate and medication errors are generated from operational data. These support an accreditation review; accreditation itself remains the hospital's responsibility."
+			"q": "How is a small hospital priced?",
+			"a": "By bed count, so the figure is for your hospital. Tell us your beds and departments in a demo and we will quote it."
 		},
 		{
-			"q": "Does Lucoze track TPA cashless insurance claims?",
-			"a": "The supporting paperwork for a cashless claim — pre-authorisation, approval, discharge documents — stays attached to the admission, and at discharge the consolidated IPD bill separates the TPA-payable amount from the cash the family settles, so the split isn't rebuilt from a folder later."
+			"q": "We keep paper registers today. Is that a problem?",
+			"a": "No. Bring the tariff, the bed list, the doctors' list and a counted pharmacy stock. Old case sheets can stay on paper; new patients start in the system."
 		},
 		{
-			"q": "Can casualty register a patient before the paperwork is done?",
-			"a": "Yes. An emergency record opens with the minimum needed to begin treatment — a name or provisional label, time in and the complaint — so clinical notes and drugs attach at once. Identity, admission category and TPA details are reconciled once the patient is stable, and the same record carries into the ward on admission."
+			"q": "Do we have to stop our present software on the day we start?",
+			"a": "No. Keep it running while the two sets of daily figures are compared, and stop it only when they agree."
 		}
 	]
 }
